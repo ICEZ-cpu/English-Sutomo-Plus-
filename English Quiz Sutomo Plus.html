@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Grammar Quiz - Multiple Choice | IMPROVE CLASS</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 50px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 24px 20px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .author-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .status-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .stat-correct { color: #16a34a; }
+    .stat-wrong { color: #dc2626; }
+
+    .btn-restart {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-restart:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .question-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .q-number {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .q-topic {
+      font-size: 0.78rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .blank-line {
+      display: inline-block;
+      min-width: 95px;
+      border-bottom: 2px solid #334155;
+      text-align: center;
+      color: var(--primary);
+      padding: 0 6px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+      font-weight: 700;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      background-color: var(--success-bg);
+      border-left: 4px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback.wrong {
+      background-color: var(--error-bg);
+      border-left: 4px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>English Grammar Practice Quiz (Multiple Choice)</h1>
+      <p>Complete the 60 sentences based on the underlined answers from your module.</p>
+      <div class="author-badge">Maked by Sujato Andika Nanda</div>
+    </header>
+
+    <div class="status-bar">
+      <div class="stats">
+        <span>Answered: <strong id="answered-count">0</strong> / <strong id="total-count">60</strong></span>
+        <span class="stat-correct">Correct: <strong id="correct-count">0</strong></span>
+        <span class="stat-wrong">Wrong: <strong id="wrong-count">0</strong></span>
+      </div>
+      <button class="btn-restart" onclick="initQuiz()">Restart & Shuffle Quiz</button>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <footer>
+      Maked by Sujato Andika Nanda
+    </footer>
+  </div>
+
+  <script>
+    const questionsData = [
+      // Set 1: Why / What & Because (10 items)
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "________ are you crying?",
+        answer: "Why",
+        options: ["Why", "What", "Where", "Because"],
+        explanation: "'Why' is used at the beginning of a question to ask for a reason."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "I am happy ________ today is my birthday.",
+        answer: "because",
+        options: ["because", "why", "so", "but"],
+        explanation: "'Because' connects a result ('I am happy') with its reason ('today is my birthday')."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "________ do you go to school everyday?",
+        answer: "Why",
+        options: ["Why", "Because", "Who", "Which"],
+        explanation: "'Why' asks for the purpose or reason for going to school every day."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "I cannot play outside ________ it is raining.",
+        answer: "because",
+        options: ["because", "why", "although", "what"],
+        explanation: "'Because' introduces the reason why the speaker cannot play outside."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "________ are you laughing?",
+        answer: "Why",
+        options: ["Why", "What", "Because", "When"],
+        explanation: "Use 'Why' to ask someone the reason they are laughing."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "She is hungry ________ she hasn't eaten lunch.",
+        answer: "because",
+        options: ["because", "why", "so", "where"],
+        explanation: "'Because' explains the cause of her hunger."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "________ are you late for school?",
+        answer: "Why",
+        options: ["Why", "What", "Because", "How"],
+        explanation: "'Why' is used to ask for the reason someone arrived late."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "I am tired ________ I played football yesterday.",
+        answer: "because",
+        options: ["because", "why", "but", "what"],
+        explanation: "'Because' gives the reason for feeling tired."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "________ is your favourite colour?",
+        answer: "What",
+        options: ["What", "Why", "Because", "Where"],
+        explanation: "'What' is used to ask for specific information about things, such as a favourite colour."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "He is absent ________ he is sick.",
+        answer: "because",
+        options: ["because", "why", "what", "when"],
+        explanation: "'Because' introduces the reason for his absence."
+      },
+
+      // Set 2: Why & Because continued (5 items)
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "________ are you wearing a jacket?",
+        answer: "Why",
+        options: ["Why", "What", "Because", "Where"],
+        explanation: "'Why' asks for the reason someone is wearing a jacket."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "We stayed at home ________ the weather was bad.",
+        answer: "because",
+        options: ["because", "why", "so", "what"],
+        explanation: "'Because' explains why they stayed at home."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "________ is the baby sleeping?",
+        answer: "Why",
+        options: ["Why", "What", "Because", "Who"],
+        explanation: "'Why' is used to ask for the reason behind an action."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "________ were you upset yesterday?",
+        answer: "Why",
+        options: ["Why", "What", "Because", "Where"],
+        explanation: "'Why' asks for the cause of being upset yesterday."
+      },
+      {
+        topic: "Question Words & Conjunctions",
+        prompt: "I left disappointed last Tuesday ________ I lost my wallet.",
+        answer: "because",
+        options: ["because", "why", "so", "what"],
+        explanation: "'Because' connects the feeling of disappointment with its cause."
+      },
+
+      // Set 3: To-Infinitive of Purpose (10 items)
+      {
+        topic: "To-Infinitive of Purpose",
+        prompt: "I went to the supermarket ________ some apples.",
+        answer: "to buy",
+        options: ["to buy", "buying", "buy", "bought"],
+        explanation: "Use 'to + base verb' (to buy) to express the purpose of going to the supermarket."
+      },
+      {
+        topic: "To-Infinitive of Purpose",
+        prompt: "She went to the library ________ a book.",
+        answer: "to borrow",
+        options: ["to borrow", "borrowing", "borrowed", "borrow"],
+        explanation: "Use 'to + base verb' (to borrow) to show why she went to the library."
+      },
+      {
+        topic: "To-Infinitive of Purpose",
+        prompt: "He went to the kitchen ________ some water.",
+        answer: "to drink",
+        options: ["to drink", "drinking", "drank", "drinks"],
+        explanation: "Use 'to + base verb' (to drink) to express purpose."
+      },
+      {
+        topic: "To-Infinitive of Purpose",
+        prompt: "They went to the park ________ football.",
+        answer: "to play",
+        options: ["to play", "playing", "played", "plays"],
+        explanation: "The to-infinitive 'to play' explains their purpose for going to the park."
+      },
+      {
+        topic: "To-Infinitive of Purpose",
+        prompt: "My mother went to the market ________ some vegetables.",
+        answer: "to buy",
+        options: ["to buy", "buying", "bought", "buys"],
+        explanation: "'To buy' is the correct to-infinitive form showing purpose."
+      },
+      {
+        topic: "To-Infinitive of Purpose",
+        prompt: "I open the window ________ some fresh air.",
+        answer: "to get",
+        options: ["to get", "getting", "got", "gets"],
+        explanation: "Use 'to + base verb' (to get) after the clause to state the reason/purpose."
+      },
+      {
+        topic: "To-Infinitive of Purpose",
+        prompt: "Tom studies hard ________ the examination.",
+        answer: "to pass",
+        options: ["to pass", "passing", "passed", "past"],
+        explanation: "Use 'to + base verb' (to pass) to express purpose. Note: 'pass' is the verb; 'past' is an adjective/preposition."
+      },
+      {
+        topic: "To-Infinitive of Purpose",
+        prompt: "We went to the zoo ________ the lions.",
+        answer: "to see",
+        options: ["to see", "seeing", "saw", "seen"],
+        explanation: "'To see' is the to-infinitive showing why we went to the zoo."
+      },
+      {
+        topic: "To-Infinitive of Purpose",
+        prompt: "Sarah uses a computer ________ her homework.",
+        answer: "to do",
+        options: ["to do", "doing", "did", "does"],
+        explanation: "Use 'to + base verb' (to do) to explain the purpose of using the computer."
+      },
+      {
+        topic: "To-Infinitive of Purpose",
+        prompt: "My father went to the bank ________ some money.",
+        answer: "to withdraw",
+        options: ["to withdraw", "withdrawing", "withdrew", "withdraws"],
+        explanation: "'To withdraw' is the to-infinitive expressing the purpose of going to the bank."
+      },
+
+      // Set 4: Sense Verbs Part 1 (10 items)
+      {
+        topic: "Sense Verbs",
+        prompt: "The soup ________ a bit salty.",
+        answer: "tastes",
+        options: ["tastes", "taste", "smells", "sounds"],
+        explanation: "'The soup' is singular (it), so the sense verb for flavor takes an -s: 'tastes'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "This flower ________ really nice.",
+        answer: "smells",
+        options: ["smells", "smell", "tastes", "feels"],
+        explanation: "'This flower' is singular, and flowers have a scent, so we use 'smells'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "Your idea ________ interesting.",
+        answer: "sounds",
+        options: ["sounds", "sound", "tastes", "smells"],
+        explanation: "When reacting to an idea you hear about, use 'sounds'. 'Your idea' is singular."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "The blanket ________ very soft.",
+        answer: "feels",
+        options: ["feels", "feel", "sounds", "tastes"],
+        explanation: "Touch/texture uses 'feel'. Since 'the blanket' is singular, use 'feels'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "The music ________ too loud for me.",
+        answer: "sounds",
+        options: ["sounds", "sound", "looks", "feels"],
+        explanation: "Hearing/audio uses 'sound'. 'The music' is uncountable/singular, so use 'sounds'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "The cake ________ delicious even before I try it.",
+        answer: "looks",
+        options: ["looks", "look", "tastes", "sounds"],
+        explanation: "Before tasting it, you judge it by sight ('looks'). 'The cake' is singular."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "The room ________ fresh after you opened the window.",
+        answer: "feels",
+        options: ["feels", "feel", "sounds", "tastes"],
+        explanation: "Air temperature and atmosphere are sensed with 'feels' ('The room' is singular)."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "That story ________ unbelievable!",
+        answer: "sounds",
+        options: ["sounds", "sound", "tastes", "smells"],
+        explanation: "Stories are heard/read, so we use 'sounds' ('That story' is singular)."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "My hands ________ cold after walking in the rain.",
+        answer: "feel",
+        options: ["feel", "feels", "look", "sound"],
+        explanation: "'My hands' is plural (they), so use the base verb 'feel' without -s."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "The sky ________ beautiful this evening.",
+        answer: "looks",
+        options: ["looks", "look", "sounds", "tastes"],
+        explanation: "Visual appearance uses 'look'. 'The sky' is singular, so use 'looks'."
+      },
+
+      // Set 5: Sense Verbs Part 2 (15 items)
+      {
+        topic: "Sense Verbs",
+        prompt: "The freshly baked cookies ________ delicious.",
+        answer: "taste",
+        options: ["taste", "tastes", "sound", "feel"],
+        explanation: "'Cookies' is plural (they), so use 'taste' without -s."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "Why ________ these flowers ________ so sweet?",
+        answer: "do / smell",
+        options: ["do / smell", "does / smell", "do / smells", "does / smells"],
+        explanation: "'These flowers' is plural, so use auxiliary 'do' + base verb 'smell'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "The vegetable soup ________ a little salty, so Mom adds some water.",
+        answer: "tastes",
+        options: ["tastes", "taste", "smells", "looks"],
+        explanation: "'The vegetable soup' is singular, so the verb takes -s: 'tastes'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "These lemons ________ very sour.",
+        answer: "taste",
+        options: ["taste", "tastes", "smell", "sound"],
+        explanation: "'These lemons' is plural, so use 'taste' without -s."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "Your new haircut ________ really nice!",
+        answer: "looks",
+        options: ["looks", "look", "sounds", "tastes"],
+        explanation: "Appearance uses 'look'. 'Your new haircut' is singular, so use 'looks'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "How ________ the rainbow ________ after the rain?",
+        answer: "does / look",
+        options: ["does / look", "do / look", "does / looks", "do / looks"],
+        explanation: "'The rainbow' is singular, so use 'does' + base verb 'look' (never add -s after 'does')."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "The stars ________ brighter in the clear night sky.",
+        answer: "look",
+        options: ["look", "looks", "sound", "taste"],
+        explanation: "'The stars' is plural (they), so use 'look' without -s."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "The alarm clock ________ very loud when it rings.",
+        answer: "sounds",
+        options: ["sounds", "sound", "looks", "tastes"],
+        explanation: "'The alarm clock' is singular, so use 'sounds'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "Those birds ________ like they are singing happily.",
+        answer: "sound",
+        options: ["sound", "sounds", "taste", "feel"],
+        explanation: "'Those birds' is plural, so use 'sound' without -s."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "Why does the baby ________ so upset?",
+        answer: "look",
+        options: ["look", "looks", "taste", "smell"],
+        explanation: "After the auxiliary 'does', always use the base verb 'look' (without -s)."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "This pillow ________ soft and comfortable.",
+        answer: "feels",
+        options: ["feels", "feel", "sounds", "tastes"],
+        explanation: "'This pillow' is singular, so use 'feels'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "These blankets ________ warm and fluffy.",
+        answer: "feel",
+        options: ["feel", "feels", "sound", "taste"],
+        explanation: "'These blankets' is plural, so use 'feel' without -s."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "The milk ________ strange. I think it has gone bad.",
+        answer: "tastes",
+        options: ["tastes", "taste", "sounds", "looks"],
+        explanation: "'The milk' is uncountable/singular, so use 'tastes'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "The music from the next room ________ beautiful.",
+        answer: "sounds",
+        options: ["sounds", "sound", "feels", "tastes"],
+        explanation: "'The music' is singular, so use 'sounds'."
+      },
+      {
+        topic: "Sense Verbs",
+        prompt: "After the long football match, my legs ________ very tired.",
+        answer: "feel",
+        options: ["feel", "feels", "sound", "taste"],
+        explanation: "'My legs' is plural (they), so use 'feel' without -s."
+      },
+
+      // Set 6: Past Simple To Be - was / were / wasn't / weren't (10 items)
+      {
+        topic: "Past Simple: To Be",
+        prompt: "Yesterday, the weather ________ very cold.",
+        answer: "was",
+        options: ["was", "were", "is", "are"],
+        explanation: "'The weather' is singular and 'Yesterday' shows past tense, so use 'was'."
+      },
+      {
+        topic: "Past Simple: To Be",
+        prompt: "________ you at school when the bell rang?",
+        answer: "Were",
+        options: ["Were", "Was", "Are", "Did"],
+        explanation: "With the subject 'you' in the past simple, always use 'Were'."
+      },
+      {
+        topic: "Past Simple: To Be",
+        prompt: "The children ________ happy with the long trip. (negative)",
+        answer: "weren't",
+        options: ["weren't", "wasn't", "aren't", "didn't"],
+        explanation: "'The children' is plural and the sentence is negative past simple, so use 'weren't'."
+      },
+      {
+        topic: "Past Simple: To Be",
+        prompt: "My mom ________ busy cooking when I called her.",
+        answer: "was",
+        options: ["was", "were", "is", "are"],
+        explanation: "'My mom' is singular (she) in the past tense, so use 'was'."
+      },
+      {
+        topic: "Past Simple: To Be",
+        prompt: "________ the concert fun last night?",
+        answer: "Was",
+        options: ["Was", "Were", "Is", "Did"],
+        explanation: "'The concert' is singular and 'last night' is past tense, so use 'Was'."
+      },
+      {
+        topic: "Past Simple: To Be",
+        prompt: "They ________ at home during the storm. (negative)",
+        answer: "weren't",
+        options: ["weren't", "wasn't", "aren't", "don't"],
+        explanation: "'They' is plural and the prompt requires a negative past form: 'weren't'."
+      },
+      {
+        topic: "Past Simple: To Be",
+        prompt: "I ________ really tired after the long meeting.",
+        answer: "was",
+        options: ["was", "were", "am", "be"],
+        explanation: "With the subject 'I' in the past simple, use 'was'."
+      },
+      {
+        topic: "Past Simple: To Be",
+        prompt: "________ Sarah and John in the same class last year?",
+        answer: "Were",
+        options: ["Were", "Was", "Are", "Do"],
+        explanation: "'Sarah and John' is a plural subject (they), so use 'Were' in the past simple."
+      },
+      {
+        topic: "Past Simple: To Be",
+        prompt: "The movie ________ interesting, so we left early. (negative)",
+        answer: "wasn't",
+        options: ["wasn't", "weren't", "isn't", "didn't"],
+        explanation: "'The movie' is singular and negative in the past tense, so use 'wasn't'."
+      },
+      {
+        topic: "Past Simple: To Be",
+        prompt: "We ________ excited to see the fireworks show.",
+        answer: "were",
+        options: ["were", "was", "are", "is"],
+        explanation: "'We' is plural in the past tense, so use 'were'."
+      }
+    ];
+
+    let answered = 0;
+    let correct = 0;
+    let wrong = 0;
+
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateScoreboard() {
+      document.getElementById("answered-count").textContent = answered;
+      document.getElementById("correct-count").textContent = correct;
+      document.getElementById("wrong-count").textContent = wrong;
+    }
+
+    function initQuiz() {
+      answered = 0;
+      correct = 0;
+      wrong = 0;
+      document.getElementById("total-count").textContent = questionsData.length;
+      updateScoreboard();
+
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      const shuffledQuestions = shuffleArray(questionsData);
+
+      shuffledQuestions.forEach((q, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const formattedPrompt = q.prompt.replace(/________/g, '<span class="blank-line">____</span>');
+        const shuffledOptions = shuffleArray(q.options);
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">Question ${index + 1}</span>
+            <span class="q-topic">${q.topic}</span>
+          </div>
+          <div class="q-text">${formattedPrompt}</div>
+          <div class="options-grid" id="options-${index}"></div>
+          <div class="feedback" id="feedback-${index}"></div>
+        `;
+
+        container.appendChild(card);
+
+        const optionsGrid = card.querySelector(`#options-${index}`);
+        const feedbackBox = card.querySelector(`#feedback-${index}`);
+
+        shuffledOptions.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = opt;
+
+          btn.addEventListener("click", () => {
+            const allBtns = optionsGrid.querySelectorAll("button");
+            allBtns.forEach((b) => (b.disabled = true));
+
+            answered++;
+            if (opt === q.answer) {
+              correct++;
+              btn.classList.add("correct");
+              feedbackBox.className = "feedback show correct";
+              feedbackBox.innerHTML = `<strong>Correct!</strong> The answer is <u>${q.answer}</u>. ${q.explanation}`;
+            } else {
+              wrong++;
+              btn.classList.add("wrong");
+              allBtns.forEach((b) => {
+                if (b.textContent === q.answer) {
+                  b.classList.add("correct");
+                }
+              });
+              feedbackBox.className = "feedback show wrong";
+              feedbackBox.innerHTML = `<strong>Incorrect.</strong> You chose "<strong>${opt}</strong>". The correct answer is <u>${q.answer}</u>. ${q.explanation}`;
+            }
+
+            updateScoreboard();
+          });
+
+          optionsGrid.appendChild(btn);
+        });
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    initQuiz();
+  </script>
+</body>
+</html>
